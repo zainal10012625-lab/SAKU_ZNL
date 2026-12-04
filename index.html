@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SANDI BELAJAR Terarah (Akun)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@700&display=swap">
+<style>
+:root{--bg:#F4EBDD;--surface:#FFFDF8;--fg:#1F1A12;--muted:#66604F;--line:#D8C8A8;--bar:#5A4424;--bar2:#7A5C30;--barfg:#FFFDF4;--accent:#C9962E;--soft:#F6E7BC;--ink:#2B200E;--gold:#E0B34F;--red:#C3342B;--yellow:#E3AE1E;--grass:#2F7D4A;--ok:#267A55;--oks:#DDEFE5;--bad:#B7463E;--bads:#F6DCD8;--strong:#7A5710;--shade:rgba(60,40,10,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B160F;--surface:#2A2118;--fg:#F7F0DF;--muted:#C7B89C;--line:#4A3C2A;--bar:#120D07;--bar2:#2A1F12;--accent:#E0B34F;--soft:#3A3122;--ink:#1B160F;--red:#EE6A5E;--yellow:#F0C24A;--grass:#6CC28A;--ok:#55B77F;--oks:#173D2B;--bad:#F08A7E;--bads:#482724;--strong:#E0B34F;--shade:rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B160F;--surface:#2A2118;--fg:#F7F0DF;--muted:#C7B89C;--line:#4A3C2A;--bar:#120D07;--bar2:#2A1F12;--accent:#E0B34F;--soft:#3A3122;--ink:#1B160F;--red:#EE6A5E;--yellow:#F0C24A;--grass:#6CC28A;--ok:#55B77F;--oks:#173D2B;--bad:#F08A7E;--bads:#482724;--strong:#E0B34F;--shade:rgba(0,0,0,.3);color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.app{max-width:900px;margin:0 auto}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 4px;font:700 28px/1.15 'Space Grotesk',Inter,sans-serif}
+.lede,.muted{color:var(--muted);font-size:14px;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{margin:14px 0 0}.prog .t{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+.track{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--accent);transition:width .3s}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bar);border-radius:10px;overflow:hidden;margin:14px 0;box-shadow:0 6px 18px var(--shade)}
+.tabs button{appearance:none;border:0;border-bottom:3px solid transparent;background:transparent;color:#E6D7B8;padding:10px 4px 8px;font:600 13px Inter,sans-serif;cursor:pointer;min-width:0}
+.tabs button small{display:block;font:600 11px 'JetBrains Mono',monospace;color:var(--gold)}
+.tabs button[aria-selected="true"]{color:var(--barfg);border-bottom-color:var(--accent);background:rgba(255,255,255,.08)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px var(--shade)}
+.bar{background:linear-gradient(135deg,var(--bar),var(--bar2));color:var(--barfg);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar h2{margin:0;font:700 16px 'Space Grotesk',sans-serif}.bar .tag{font:700 13px 'JetBrains Mono',monospace;color:var(--gold)}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.step{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:12px;cursor:pointer;font:inherit}
+.step.open{border-color:var(--accent);background:var(--soft)}.step.done{border-color:var(--ok)}.step.lock{opacity:.55;cursor:default}
+.step .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px 'Space Grotesk',sans-serif;background:var(--line)}
+.step.open .n{background:var(--accent);color:var(--ink)}.step.done .n{background:var(--ok);color:#fff}
+.step b{display:block}.step span{font-size:13px;color:var(--muted)}
+.stage{background:var(--soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:250px;justify-content:center;text-align:center}
+.stage svg{max-width:100%;height:auto}.big{font:700 64px/1 'Space Grotesk',sans-serif}
+.msym{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:34px}
+.msym .dot{width:28px;height:28px;border-radius:50%;background:var(--red)}.msym .dash{width:84px;height:28px;border-radius:14px;background:var(--red)}.msym .on{box-shadow:0 0 0 5px var(--gold)}
+.mtxt{font:700 22px 'JetBrains Mono',monospace;color:var(--red);letter-spacing:.12em}
+.explain{border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}.explain p{margin:0;font-size:16px;line-height:1.6}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.c{background:var(--accent)}.dots i.d{background:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{min-height:56px;font:700 22px 'Space Grotesk',sans-serif}
+.opts button.ok{background:var(--oks);border-color:var(--ok)}.opts button.no{background:var(--bads);border-color:var(--bad)}
+.fb{padding:10px 12px;border-radius:8px;font-size:15px}.fb.ok{background:var(--oks)}.fb.no{background:var(--bads)}
+.signs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.wq{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.wq input{min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:700 20px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;width:100%}
+.score{font:700 44px 'Space Grotesk',sans-serif;text-align:center}
+.foot{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
+.foot b{display:block;font:700 14px 'Space Grotesk',sans-serif;color:var(--fg)}
+.gin{text-transform:none!important;letter-spacing:normal!important;font:600 16px Inter,sans-serif!important}
+.who{font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.authform{display:flex;flex-direction:column;gap:10px}.lbl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.fld{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 15px Inter,sans-serif;padding:6px 10px}
+.msg{margin:0;padding:10px 12px;border-radius:10px;font-size:14px;border:1.5px solid var(--line)}.msg.ok{background:var(--oks);border-color:var(--ok)}.msg.bad{background:var(--bads);border-color:var(--bad)}.msg.info{background:var(--soft);border-color:var(--accent)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start}.seg button{appearance:none;border:0;background:transparent;color:var(--fg);padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:42px}.seg button[aria-pressed="true"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.btn.wa{background:#1F8F55;border-color:#1F8F55;color:#fff;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn.sm{min-height:38px;padding:6px 10px;font-size:13px}.btn.danger{border-color:var(--bad);color:var(--bad)}
+.trow{border:1.5px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.trow h3{margin:0;font:700 15px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}.trow .meta{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.trow .acts{display:flex;gap:6px;flex-wrap:wrap}.trow .top{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}.chip[data-st=approved]{background:var(--oks);border-color:var(--ok)}.chip[data-st=pending]{background:var(--soft);border-color:var(--accent)}.chip[data-st=rejected],.chip[data-st=suspended]{background:var(--bads);border-color:var(--bad)}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<p class="eyebrow">Pramuka · Jalur Belajar Terarah</p>
+<h1>SANDI BELAJAR</h1>
+<p class="lede">Belajar bertahap: kenali tiap kelompok huruf, uji, lalu lanjut. Level berikutnya terbuka setelah lulus. Selesaikan Ujian Akhir untuk menamatkan satu sandi.</p>
+<p class="muted" style="margin-top:6px">Hak milik: <b>ZAINAL ABIDIN, S.Pd.</b></p>
+</header>
+<div id="gate"></div>
+<div id="main" hidden></div>
+<p class="foot">Bantuan: WhatsApp 0878-9913-0270 · zainal10012625@gmail.com<b>Hak milik ZAINAL ABIDIN, S.Pd.</b></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+var $=function(s,r){return (r||document).querySelector(s)};
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function h(t,p,k){var e=document.createElement(t);if(p)Object.keys(p).forEach(function(a){if(a==='class')e.className=p[a];else if(a==='text')e.textContent=p[a];else e.setAttribute(a,p[a])});(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+var LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+var MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+function pretty(m){return m.replace(/\./g,'·').replace(/-/g,'−')}
+function words(m){return m.split('').map(function(s){return s==='.'?'titik':'garis'}).join(', ')}
+/* Semaphore */
+var SEM={A:[0,1],B:[0,2],C:[0,3],D:[0,4],E:[0,5],F:[0,6],G:[0,7],H:[1,2],I:[1,3],K:[1,4],L:[1,5],M:[1,6],N:[1,7],O:[2,3],P:[2,4],Q:[2,5],R:[2,6],S:[2,7],T:[3,4],U:[3,5],Y:[3,6],J:[4,6],V:[4,7],W:[5,6],X:[5,7],Z:[6,7]};
+function vec(i){var a=(90+45*i)*Math.PI/180;return [Math.cos(a),Math.sin(a)]}
+function semArms(k){var p=SEM[k],a=p[0],b=p[1],L=function(d){return d>=1&&d<=3},R=function(d){return d>=5&&d<=7},vl,vr;
+if(L(a)&&L(b)){vl=vec(a)[0]<vec(b)[0]?a:b;vr=vl===a?b:a}else if(R(a)&&R(b)){vr=vec(a)[0]>vec(b)[0]?a:b;vl=vr===a?b:a}
+else if(L(a)){vl=a;vr=b}else if(L(b)){vl=b;vr=a}else if(R(a)){vr=a;vl=b}else if(R(b)){vr=b;vl=a}else{vl=4;vr=0}
+return {kanan:vl,kiri:vr}}
+var DIR=['lurus ke bawah','serong ke bawah ke arah kanan badan','lurus mendatar ke kanan','serong ke atas ke arah kanan badan','lurus tegak ke atas','serong ke atas ke arah kiri badan','lurus mendatar ke kiri','serong ke bawah ke arah kiri badan'];
+function hand(hd,d){var t=DIR[d];if((hd==='kanan'&&d>=5&&d<=7)||(hd==='kiri'&&d>=1&&d<=3))t+=', menyilang di depan badan';return t}
+function arm(S,v){var ink=css('--fg'),H=[S[0]+v[0]*34,S[1]+v[1]*34],P=[H[0]+v[0]*20,H[1]+v[1]*20],n=[-v[1],v[0]];
+if((n[0]*(S[0]-70))<0||(Math.abs(n[0])<1e-6&&n[1]>0))n=[v[1],-v[0]];
+var Q0=[H[0]+v[0]*6,H[1]+v[1]*6],Q1=[Q0[0]+v[0]*14,Q0[1]+v[1]*14],Q2=[Q1[0]+n[0]*14,Q1[1]+n[1]*14],Q3=[Q0[0]+n[0]*14,Q0[1]+n[1]*14];
+var p=function(a){return a[0].toFixed(1)+','+a[1].toFixed(1)};
+return '<line x1="'+S[0]+'" y1="'+S[1]+'" x2="'+H[0].toFixed(1)+'" y2="'+H[1].toFixed(1)+'" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/><line x1="'+H[0].toFixed(1)+'" y1="'+H[1].toFixed(1)+'" x2="'+P[0].toFixed(1)+'" y2="'+P[1].toFixed(1)+'" stroke="'+ink+'" stroke-width="2"/><polygon points="'+p(Q0)+' '+p(Q1)+' '+p(Q2)+'" fill="'+css('--red')+'"/><polygon points="'+p(Q0)+' '+p(Q2)+' '+p(Q3)+'" fill="'+css('--yellow')+'"/>'}
+function svg(vb,w,hh,inner){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',vb);s.setAttribute('width',w);s.setAttribute('height',hh);s.setAttribute('aria-hidden','true');s.innerHTML=inner;return s}
+function semSVG(k,size){var kh=css('--strong'),a=semArms(k);
+return svg('0 0 140 150',size,Math.round(size*150/140),'<circle cx="70" cy="36" r="11" fill="'+kh+'"/><rect x="58" y="49" width="24" height="44" rx="6" fill="'+kh+'"/><rect x="60" y="92" width="8" height="34" rx="3" fill="'+kh+'"/><rect x="72" y="92" width="8" height="34" rx="3" fill="'+kh+'"/>'+arm([60,55],vec(a.kanan))+arm([80,55],vec(a.kiri)))}
+/* Kotak */
+function kpos(c){var i=LET.indexOf(c),cell=Math.floor(i/3);return {cell:cell,r:Math.floor(cell/3),c:cell%3,d:i%3}}
+function kotakSVG(ch,size){var p=kpos(ch),ink=css('--fg'),st='stroke="'+ink+'" stroke-width="2.6" stroke-linecap="square"',o='';
+if(p.r>0)o+='<line x1="6" y1="6" x2="34" y2="6" '+st+'/>';if(p.r<2)o+='<line x1="6" y1="34" x2="34" y2="34" '+st+'/>';
+if(p.c>0)o+='<line x1="6" y1="6" x2="6" y2="34" '+st+'/>';if(p.c<2)o+='<line x1="34" y1="6" x2="34" y2="34" '+st+'/>';
+o+='<circle cx="'+[13,20,27][p.d]+'" cy="20" r="3" fill="'+css('--red')+'"/>';return svg('0 0 40 40',size,size,o)}
+/* Rumput */
+function rumputSVG(text,scale){var H=60,base=52,sh=38,tl=14,W=5,gap=3,lg=14,wg=26,x=6,d='M2 '+base+' L6 '+base;
+var ws=text.toUpperCase().split(' ').map(function(w){return w.split('').filter(function(c){return MORSE[c]})});
+ws.forEach(function(w,wi){w.forEach(function(c,ci){var code=MORSE[c].split('');code.forEach(function(s,si){d+=' L'+(x+W)+' '+(s==='.'?sh:tl)+' L'+(x+W*2)+' '+base;x+=W*2;if(si<code.length-1){d+=' L'+(x+gap)+' '+base;x+=gap}});if(ci<w.length-1){d+=' L'+(x+lg)+' '+base;x+=lg}});if(wi<ws.length-1){d+=' L'+(x+wg)+' '+base;x+=wg}});
+d+=' L'+(x+6)+' '+base;x+=8;
+return svg('0 0 '+x+' '+H,Math.round(x*scale),Math.round(H*scale),'<line x1="0" y1="'+base+'" x2="'+x+'" y2="'+base+'" stroke="'+css('--line')+'" stroke-dasharray="2 2"/><path d="'+d+'" fill="none" stroke="'+css('--grass')+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>')}
+/* Tampilan satu tanda */
+function sign(g,ch,big){var w=h('div',{class:'signs'});
+if(g==='morse'){var r=h('div',{class:'msym'});MORSE[ch].split('').forEach(function(s){r.appendChild(h('span',{class:s==='.'?'dot':'dash'}))});w.style.flexDirection='column';w.appendChild(r);w.appendChild(h('div',{class:'mtxt',text:pretty(MORSE[ch])}))}
+else if(g==='semaphore')w.appendChild(semSVG(ch,big?230:120));
+else if(g==='kotak')w.appendChild(kotakSVG(ch,big?170:90));
+else w.appendChild(rumputSVG(ch,big?4:2.4));
+return w}
+function wordSign(g,wd){var w=h('div',{class:'signs'});
+if(g==='morse'){w.appendChild(h('div',{class:'mtxt',style:'text-align:center;line-height:1.8',text:wd.split('').map(function(c){return pretty(MORSE[c])}).join('   ')}))}
+else if(g==='semaphore')wd.split('').forEach(function(c){w.appendChild(semSVG(c,64))});
+else if(g==='kotak')wd.split('').forEach(function(c){w.appendChild(kotakSVG(c,56))});
+else w.appendChild(rumputSVG(wd,3));return w}
+function desc(g,ch){
+if(g==='morse')return 'Huruf '+ch+' dalam Morse adalah '+words(MORSE[ch])+'. Terdiri dari '+MORSE[ch].length+' tanda.';
+if(g==='semaphore'){var a=semArms(ch);return 'Huruf '+ch+'. Tangan kanan '+hand('kanan',a.kanan)+'. Tangan kiri '+hand('kiri',a.kiri)+'.'}
+if(g==='kotak'){var k=kpos(ch),ln=[];if(k.r>0)ln.push('atas');if(k.r<2)ln.push('bawah');if(k.c>0)ln.push('kiri');if(k.c<2)ln.push('kanan');
+return 'Huruf '+ch+' ada di kotak berisi '+LET.slice(k.cell*3,k.cell*3+3).join(', ')+'. Garis di sisi '+ln.join(', ')+'. Titik di '+['kiri','tengah','kanan'][k.d]+'.'}
+return 'Huruf '+ch+' ditulis '+MORSE[ch].split('').map(function(s){return s==='.'?'helai pendek':'helai tinggi'}).join(', lalu ')+'. Sama dengan Morse: '+words(MORSE[ch])+'.'}
+/* Suara */
+var TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,actx=null,tm=[];
+function speak(t){if(!TTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSnd(){tm.forEach(clearTimeout);tm=[];if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+function beep(ch,syms){var u=.2,t=.1;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var t0=actx.currentTime;
+MORSE[ch].split('').forEach(function(s,j){var d=s==='.'?u:u*3,o=actx.createOscillator(),g=actx.createGain();o.frequency.value=650;g.gain.setValueAtTime(.35,t0+t);g.gain.setValueAtTime(0,t0+t+d);o.connect(g).connect(actx.destination);o.start(t0+t);o.stop(t0+t+d+.01);
+(function(a,b,jj){tm.push(setTimeout(function(){if(syms[jj])syms[jj].classList.add('on')},a*1000));tm.push(setTimeout(function(){if(syms[jj])syms[jj].classList.remove('on')},b*1000))})(t,t+d,j);t+=d+u})}catch(e){}}
+/* Data jalur */
+var G=['morse','semaphore','kotak','rumput'];
+var NAME={morse:'Morse',semaphore:'Semaphore',kotak:'Sandi Kotak',rumput:'Sandi Rumput'};
+var TAG={morse:'·− −···',semaphore:'BENDERA',kotak:'# KISI',rumput:'ʌʌʌ'};
+var TIP={morse:'Tip: hafalkan berpasangan. E (·) lawan T (−), A (·−) lawan N (−·), I (··) lawan M (−−).',semaphore:'Tip: bayangkan jarum jam. Tiap huruf adalah dua arah tangan, dan arah dibaca dari sisi penerima.',kotak:'Tip: tiap kotak berisi tiga huruf. Posisi titik (kiri, tengah, kanan) menunjukkan huruf ke berapa di kotak itu.',rumput:'Tip: Sandi Rumput adalah Morse yang ditulis bersambung. Helai pendek = titik, helai tinggi = garis.'};
+var LV=[LET.slice(0,7),LET.slice(7,14),LET.slice(14,21),LET.slice(21)];
+var WORDS={morse:['SIAP','REGU','TENDA'],semaphore:['SIAP','REGU','TALI'],kotak:['SIAP','KEMAH','SIMPUL'],rumput:['API','POS','TALI']};
+var KEY='sandi-terarah-v1',P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){P={}}
+G.forEach(function(g){if(!P[g])P[g]={lv:0,fin:0}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+var S={g:'morse',view:'path',lv:0,i:0,qs:[],qi:0,score:0,ans:null,res:null};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* Tampilan */
+function progress(){var tot=0;G.forEach(function(g){tot+=P[g].lv+P[g].fin});var pct=Math.round(tot/20*100);
+var d=h('div',{class:'prog'});d.appendChild(h('div',{class:'t'},[h('span',{text:'Kemajuan belajar'}),h('span',{text:pct+'%'})]));
+var tr=h('div',{class:'track',role:'progressbar','aria-valuenow':pct,'aria-valuemin':0,'aria-valuemax':100});tr.appendChild(h('div',{class:'fill',style:'width:'+pct+'%'}));d.appendChild(tr);
+if(tot===20)d.appendChild(h('p',{class:'muted',style:'margin-top:6px',text:'Selamat! Keempat sandi sudah kamu tamatkan.'}));return d}
+function tabs(){var n=h('nav',{class:'tabs',role:'tablist','aria-label':'Pilih sandi'});
+G.forEach(function(g){var b=h('button',{type:'button',role:'tab','aria-selected':g===S.g?'true':'false'},[NAME[g],h('small',{text:P[g].lv+P[g].fin+'/5'})]);
+b.addEventListener('click',function(){S.g=g;S.view='path';main()});n.appendChild(b)});return n}
+function panel(title){var c=h('section',{class:'panel'});c.appendChild(h('div',{class:'bar'},[h('h2',{text:title}),h('span',{class:'tag',text:TAG[S.g]})]));var b=h('div',{class:'body'});c.appendChild(b);return {c:c,b:b}}
+function back(b){var x=h('button',{type:'button',class:'btn',text:'← Kembali ke jalur'});x.addEventListener('click',function(){S.view='path';main()});return x}
+function go(v){S.view=v;main()}
+var V={};
+V.path=function(){var p=panel('Jalur '+NAME[S.g]),g=S.g,st=P[g];p.b.appendChild(h('p',{class:'muted',text:TIP[g]}));
+LV.forEach(function(L,i){var state=i<st.lv?'done':i===st.lv?'open':'lock';
+var b=h('button',{type:'button',class:'step '+state},[h('div',{class:'n',text:state==='done'?'✓':String(i+1)}),h('div',{},[h('b',{text:'Level '+(i+1)+' · '+L[0]+' sampai '+L[L.length-1]}),h('span',{text:state==='lock'?'Selesaikan level sebelumnya dulu':state==='done'?'Lulus. Ketuk untuk mengulang belajar.':'Pelajari '+L.length+' huruf, lalu uji 6 soal.'})])]);
+if(state!=='lock')b.addEventListener('click',function(){S.lv=i;S.i=0;go('learn')});else b.disabled=true;p.b.appendChild(b)});
+var fs=st.fin?'done':st.lv===4?'open':'lock';
+var fb=h('button',{type:'button',class:'step '+fs},[h('div',{class:'n',text:fs==='done'?'✓':'★'}),h('div',{},[h('b',{text:'Ujian Akhir · membaca kata'}),h('span',{text:fs==='lock'?'Terbuka setelah Level 4 lulus':'Baca 3 kata dari tandanya, lulus bila benar 2.'})])]);
+if(fs!=='lock')fb.addEventListener('click',function(){S.res=null;go('final')});else fb.disabled=true;p.b.appendChild(fb);return p.c};
+V.learn=function(){var g=S.g,L=LV[S.lv],ch=L[S.i],p=panel('Level '+(S.lv+1)+' · Pelajari');
+var stg=h('div',{class:'stage'});stg.appendChild(sign(g,ch,true));stg.appendChild(h('div',{class:'big',style:'font-size:48px',text:ch}));p.b.appendChild(stg);
+var ex=h('div',{class:'explain'});ex.appendChild(h('p',{text:desc(g,ch)}));p.b.appendChild(ex);
+var r=h('div',{class:'row'});var sp=h('button',{type:'button',class:'btn primary',text:'🔊 Dengarkan'});sp.addEventListener('click',function(){speak(desc(g,ch))});r.appendChild(sp);
+if(g==='morse'){var bp=h('button',{type:'button',class:'btn',text:'▶ Bunyikan'});bp.addEventListener('click',function(){stopSnd();beep(ch,stg.querySelectorAll('.msym span'))});r.appendChild(bp)}
+p.b.appendChild(r);
+var dt=h('div',{class:'dots'});L.forEach(function(x,i){dt.appendChild(h('i',{class:i===S.i?'c':i<S.i?'d':''}))});p.b.appendChild(dt);
+var nv=h('div',{class:'row',style:'justify-content:space-between'});
+var pv=h('button',{type:'button',class:'btn',text:'◀ Sebelumnya'});pv.disabled=S.i===0;pv.addEventListener('click',function(){stopSnd();S.i--;main()});
+var last=S.i===L.length-1,nx=h('button',{type:'button',class:'btn primary',text:last?'Mulai uji ▶':'Berikutnya ▶'});
+nx.addEventListener('click',function(){stopSnd();if(last)startQuiz();else{S.i++;main()}});
+nv.appendChild(pv);nv.appendChild(nx);p.b.appendChild(nv);p.b.appendChild(back());return p.c};
+function startQuiz(){var L=LV[S.lv],pool=LET.filter(function(c){return !SEM||g_ok(c)}),upto=[];
+for(var i=0;i<=S.lv;i++)upto=upto.concat(LV[i]);
+var qs=shuffle(L).slice(0,Math.min(6,L.length));while(qs.length<6){var e=shuffle(upto)[0];if(qs.indexOf(e)<0)qs.push(e)}
+S.qs=shuffle(qs).map(function(c){var wr=shuffle(upto.filter(function(x){return x!==c})).slice(0,3);return {c:c,o:shuffle(wr.concat(c))}});
+S.qi=0;S.score=0;S.ans=null;go('quiz')}
+function g_ok(c){return true}
+V.quiz=function(){var g=S.g,q=S.qs[S.qi],p=panel('Level '+(S.lv+1)+' · Uji');
+p.b.appendChild(h('p',{class:'muted',text:'Soal '+(S.qi+1)+' dari '+S.qs.length+' · Skor '+S.score}));
+var stg=h('div',{class:'stage',style:'min-height:200px'});stg.appendChild(sign(g,q.c,true));stg.appendChild(h('div',{class:'muted',text:'Huruf apa ini?'}));p.b.appendChild(stg);
+var ob=h('div',{class:'opts'});p.b.appendChild(ob);var fb=h('div');p.b.appendChild(fb);
+q.o.forEach(function(o){var b=h('button',{type:'button',class:'btn',text:o});
+b.addEventListener('click',function(){if(S.ans)return;S.ans=o;var ok=o===q.c;if(ok)S.score++;
+Array.prototype.forEach.call(ob.children,function(x){x.disabled=true;if(x.textContent===q.c)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Benar! ':'Belum tepat. ')+desc(g,q.c);
+var nx=h('button',{type:'button',class:'btn primary',text:S.qi===S.qs.length-1?'Lihat hasil ▶':'Soal berikutnya ▶'});
+nx.addEventListener('click',function(){S.ans=null;if(S.qi===S.qs.length-1)finishQuiz();else{S.qi++;main()}});p.b.appendChild(nx)});ob.appendChild(b)});
+p.b.appendChild(back());return p.c};
+function finishQuiz(){var pass=S.score>=5,st=P[S.g];if(pass&&st.lv===S.lv){st.lv++;save()}S.res={pass:pass};go('result')}
+V.result=function(){var g=S.g,pass=S.res.pass,p=panel('Hasil Level '+(S.lv+1));
+p.b.appendChild(h('div',{class:'score',text:S.score+' / '+S.qs.length}));
+p.b.appendChild(h('div',{class:'fb '+(pass?'ok':'no'),text:pass?'Lulus! Kamu sudah menguasai huruf '+LV[S.lv][0]+' sampai '+LV[S.lv][LV[S.lv].length-1]+'.':'Belum lulus. Dibutuhkan minimal 5 benar. Ulangi pelajarannya sebentar lalu coba lagi.'}));
+var r=h('div',{class:'row'});
+if(pass){var nxt=S.lv<3?'Lanjut ke Level '+(S.lv+2):'Ke Ujian Akhir',b=h('button',{type:'button',class:'btn primary',text:nxt+' ▶'});
+b.addEventListener('click',function(){if(S.lv<3){S.lv++;S.i=0;go('learn')}else{S.res=null;go('final')}});r.appendChild(b)}
+var rt=h('button',{type:'button',class:'btn',text:pass?'Ulangi uji':'Ulangi pelajaran'});rt.addEventListener('click',function(){if(pass)startQuiz();else{S.i=0;go('learn')}});r.appendChild(rt);
+p.b.appendChild(r);p.b.appendChild(back());return p.c};
+V.final=function(){var g=S.g,ws=WORDS[g],p=panel('Ujian Akhir '+NAME[g]);
+p.b.appendChild(h('p',{class:'muted',text:'Baca tanda-tanda berikut, lalu ketik katanya. Benar 2 dari 3 untuk lulus.'}));
+var ins=[];
+ws.forEach(function(w,i){var d=h('div',{class:'wq'});d.appendChild(h('b',{text:'Kata '+(i+1)}));d.appendChild(wordSign(g,w));
+var inp=h('input',{type:'text',maxlength:'12',autocomplete:'off','aria-label':'Jawaban kata '+(i+1),placeholder:'Ketik jawaban'});ins.push(inp);d.appendChild(inp);
+d.appendChild(h('div',{class:'fb',hidden:'',id:'fw'+i}));p.b.appendChild(d)});
+var out=h('div');var ck=h('button',{type:'button',class:'btn primary big',text:'Periksa jawaban'});
+ck.addEventListener('click',function(){var n=0;ws.forEach(function(w,i){var ok=ins[i].value.trim().toUpperCase()===w,f=$('#fw'+i);if(ok)n++;f.hidden=false;f.className='fb '+(ok?'ok':'no');f.textContent=ok?'Benar: '+w:'Jawaban yang benar: '+w;ins[i].disabled=true});
+ck.disabled=true;var pass=n>=2;if(pass&&!P[g].fin){P[g].fin=1;save()}
+out.appendChild(h('div',{class:'score',text:n+' / 3'}));out.appendChild(h('div',{class:'fb '+(pass?'ok':'no'),text:pass?'Lulus! Kamu sudah menamatkan '+NAME[g]+'. Pilih sandi lain di atas untuk melanjutkan.':'Belum lulus. Ulangi dengan membuka ujian lagi.'}));
+var rr=h('div',{class:'row',style:'margin-top:8px'});var ag=h('button',{type:'button',class:'btn',text:'Ulangi ujian'});ag.addEventListener('click',main);rr.appendChild(ag);out.appendChild(rr)});
+p.b.appendChild(ck);p.b.appendChild(out);p.b.appendChild(back());return p.c};
+function main(){stopSnd();var m=$('#main');m.textContent='';m.appendChild(progress());m.appendChild(tabs());m.appendChild(V[S.view]());window.scrollTo(0,0)}
+/* Akses: Supabase Auth + tabel profiles + RLS (akun sama dengan QOMU Play). Yang mengunci adalah aturan RLS di server. */
+var SUPABASE_URL='https://ueetxrjadcnaubsuatdl.supabase.co',SUPABASE_ANON_KEY='sb_publishable_zOQTQGkuFhDuNLLNBY_u4w_mkTMyMD4',ADMIN_EMAIL='zainal10012625@gmail.com',ADMIN_NAME='ZAINAL ABIDIN, S.Pd.',WA_NUMBER='6287899130270';
+var WA_HREF='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Assalamu\u2019alaikum, saya sudah mendaftarkan akun SANDI BELAJAR. Mohon bantuan untuk pemeriksaan dan persetujuan akun.");
+var sb=null,session=null,me=null,started=false,teachers=[],filt='pending',armed=null,gate=$('#gate'),mainEl=$('#main'),loadNote=null;
+function isAdmin(){return !!(me&&me.role==='admin'&&me.status==='approved')}
+function isApproved(){return !!(me&&me.status==='approved')}
+function nameOf(p){return p&&String(p.email).toLowerCase()===ADMIN_EMAIL?ADMIN_NAME:(p&&p.full_name)||''}
+function valid(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function errText(e){var t=(e&&e.message||'').toLowerCase();
+ if(t.indexOf('email not confirmed')>=0)return 'Email belum diverifikasi. Buka email kamu dan klik tautan verifikasi.';
+ if(t.indexOf('invalid login')>=0)return 'Email atau password salah.';
+ if(t.indexOf('rate limit')>=0||t.indexOf('too many')>=0)return 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.';
+ if(t.indexOf('password')>=0&&t.indexOf('least')>=0)return 'Password terlalu pendek. Minimal 8 karakter.';
+ if(t.indexOf('fetch')>=0||t.indexOf('network')>=0)return 'Tidak bisa terhubung ke server. Periksa koneksi internet.';
+ return 'Terjadi kesalahan. Coba lagi.'}
+function gbox(title,kids){return h('section',{class:'panel',style:'margin-top:14px'},[h('div',{class:'bar'},[h('h2',{text:title}),h('span',{class:'tag',text:'AKUN'})]),h('div',{class:'body'},kids)])}
+function gshow(title,kids){gate.textContent='';gate.appendChild(gbox(title,kids))}
+function gp(t){return h('p',{class:'muted',text:t})}
+function lf(label,type,auto){var i=h('input',{type:type,class:'fld',autocomplete:auto||'off'});return {l:h('label',{class:'lbl'},[label,i]),i:i}}
+function msgEl(){var m=h('p',{class:'msg',role:'alert',hidden:''});m.set=function(t,k){if(!t){m.hidden=true;return}m.className='msg '+(k||'info');m.textContent=t;m.hidden=false};return m}
+function waBtn(){return h('a',{class:'btn wa',href:WA_HREF,target:'_blank',rel:'noopener',text:'BELUM MENDAPATKAN PERSETUJUAN? HUBUNGI ADMIN'})}
+function busy(b,on,t){b.disabled=on;b.textContent=on?'Memproses...':t}
+function authView(){
+ var m=msgEl(),le=lf('Email','email','email'),lp=lf('Password','password','current-password'),lb=h('button',{type:'submit',class:'btn primary',text:'Masuk'}),fg=h('button',{type:'button',class:'btn sm',text:'Lupa password'});
+ var lform=h('form',{class:'authform',novalidate:''},[le.l,lp.l,lb,fg]);
+ var rn=lf('Nama lengkap','text','name'),re=lf('Email aktif','email','email'),ri=lf('Asal gugus depan atau pangkalan','text','organization'),rp=lf('Password (minimal 8 karakter)','password','new-password'),rp2=lf('Konfirmasi password','password','new-password'),rb=h('button',{type:'submit',class:'btn primary',text:'Daftar'});
+ var rform=h('form',{class:'authform',novalidate:'',hidden:''},[h('p',{class:'muted',text:'Pembina mendaftar sendiri dengan email aktif. Setelah verifikasi email, akun menunggu persetujuan admin sebelum bisa membuka aplikasi.'}),rn.l,re.l,ri.l,rp.l,rp2.l,rb]);
+ var b1=h('button',{type:'button','aria-pressed':'true',text:'Masuk'}),b2=h('button',{type:'button','aria-pressed':'false',text:'Daftar pembina'}),seg=h('div',{class:'seg',role:'group','aria-label':'Masuk atau daftar'},[b1,b2]);
+ function mode(reg){b1.setAttribute('aria-pressed',reg?'false':'true');b2.setAttribute('aria-pressed',reg?'true':'false');lform.hidden=reg;rform.hidden=!reg;m.set('')}
+ b1.addEventListener('click',function(){mode(false)});b2.addEventListener('click',function(){mode(true)});
+ lform.addEventListener('submit',async function(ev){ev.preventDefault();var em=le.i.value.trim(),pw=lp.i.value;if(!valid(em)||!pw){m.set('Isi email dan password dengan benar.','bad');return}
+  busy(lb,true,'Masuk');m.set('');try{var r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)m.set(errText(r.error),'bad')}catch(e){m.set(errText(e),'bad')}busy(lb,false,'Masuk')});
+ fg.addEventListener('click',async function(){var em=le.i.value.trim();if(!valid(em)){m.set('Isi email dulu di kolom Email, lalu tekan Lupa password.','bad');return}
+  try{var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.set(r.error?errText(r.error):'Jika email terdaftar, tautan pemulihan password sudah dikirim.',r.error?'bad':'ok')}catch(e){m.set(errText(e),'bad')}});
+ rform.addEventListener('submit',async function(ev){ev.preventDefault();var nm=rn.i.value.trim(),em=re.i.value.trim().toLowerCase(),ins=ri.i.value.trim(),p1=rp.i.value,p2=rp2.i.value;
+  if(!nm||!ins){m.set('Nama lengkap dan asal gugus depan wajib diisi.','bad');return}if(!valid(em)){m.set('Email tidak valid.','bad');return}
+  if(p1.length<8){m.set('Password minimal 8 karakter.','bad');return}if(p1!==p2){m.set('Konfirmasi password tidak sama.','bad');return}
+  busy(rb,true,'Daftar');m.set('');
+  try{var r=await sb.auth.signUp({email:em,password:p1,options:{data:{full_name:nm,institution:ins},emailRedirectTo:location.origin+location.pathname}});
+   if(r.error)m.set(errText(r.error),'bad');else{rform.reset();if(!(r.data&&r.data.session))m.set('Pendaftaran terkirim. Buka emailmu dan klik tautan verifikasi, lalu masuk. Setelah itu akunmu menunggu persetujuan admin.','ok')}}catch(e){m.set(errText(e),'bad')}busy(rb,false,'Daftar')});
+ if(loadNote)m.set(loadNote,'bad');
+ gshow('Masuk ke Sandi Belajar',[gp('Aplikasi ini hanya untuk pembina yang sudah disetujui admin. Masuk dengan akunmu, atau daftar terlebih dahulu.'),seg,lform,rform,m,waBtn()])}
+function statusView(){var T={pending:'Akunmu berstatus MENUNGGU PERSETUJUAN ADMIN. Setelah disetujui, tekan Periksa status lagi.',rejected:'Pendaftaran akunmu ditolak oleh admin. Hubungi admin bila ada kekeliruan.',suspended:'Akunmu dinonaktifkan oleh admin. Hubungi admin untuk informasi lebih lanjut.'};
+ var r=h('button',{type:'button',class:'btn',text:'Periksa status lagi'}),o=h('button',{type:'button',class:'btn',text:'Keluar'});
+ r.addEventListener('click',function(){onSession(session)});o.addEventListener('click',logout);
+ gshow('Akses belum aktif',[h('p',{class:'msg info',text:(nameOf(me)?nameOf(me)+'. ':'')+(T[me.status]||'Status akun tidak dikenal.')}),waBtn(),r,o])}
+async function logout(){if(sb){try{await sb.auth.signOut()}catch(e){}}}
+function bar(){gate.textContent='';var box=h('div',{hidden:''}),t=h('div',{class:'topbar'}),who=h('span',{},[nameOf(me)+' \u00b7 '+me.email+' ']),chip=h('span',{class:'chip','data-st':'approved',text:isAdmin()?'Admin':'Pembina'}),acts=h('div',{class:'row'});
+ who.appendChild(chip);
+ if(isAdmin()){var ab=h('button',{type:'button',class:'btn sm primary',text:'Ruang Admin'});ab.addEventListener('click',function(){box.hidden=!box.hidden;if(!box.hidden)loadTeachers(box)});acts.appendChild(ab)}
+ var ob=h('button',{type:'button',class:'btn sm',text:'Keluar'});ob.addEventListener('click',logout);acts.appendChild(ob);
+ t.appendChild(who);t.appendChild(acts);gate.appendChild(t);gate.appendChild(box)}
+function fmt(s){try{return new Date(s).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+async function loadTeachers(box,note){
+ if(!sb||!isAdmin())return;var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+ if(r.error){box.textContent='';box.appendChild(gbox('Ruang Admin',[h('p',{class:'msg bad',text:'Daftar belum bisa dimuat.'})]));return}
+ teachers=r.data||[];var kids=[],cnt={pending:0,approved:0,rejected:0,suspended:0},seg=h('div',{class:'seg',role:'group','aria-label':'Filter status'});
+ teachers.forEach(function(x){if(cnt[x.status]!==undefined)cnt[x.status]++});
+ [['pending','Pending'],['approved','Approved'],['rejected','Rejected'],['suspended','Suspended'],['all','Semua']].forEach(function(f){var b=h('button',{type:'button','aria-pressed':f[0]===filt?'true':'false',text:f[1]+' ('+(f[0]==='all'?teachers.length:cnt[f[0]])+')'});b.addEventListener('click',function(){filt=f[0];loadTeachers(box)});seg.appendChild(b)});
+ kids.push(seg);if(note)kids.push(h('p',{class:'msg '+note[1],text:note[0]}));
+ var shown=teachers.filter(function(x){return filt==='all'||x.status===filt});if(!shown.length)kids.push(gp('Tidak ada akun pada status ini.'));
+ shown.forEach(function(t){var main=String(t.email).toLowerCase()===ADMIN_EMAIL,self=session&&t.id===session.user.id,acts=h('div',{class:'acts'});
+  function act(l,c,fn){var b=h('button',{type:'button',class:'btn sm '+c,text:l});b.addEventListener('click',function(){fn(b)});acts.appendChild(b)}
+  function rpc(n,a,ok){sb.rpc(n,a).then(function(r){loadTeachers(box,r.error?['Gagal: '+(r.error.message||'tidak diizinkan'),'bad']:[ok,'ok'])},function(){loadTeachers(box,['Gagal terhubung ke server.','bad'])})}
+  function st(s){rpc('admin_set_status',{target:t.id,new_status:s},'Status '+t.full_name+' diubah menjadi '+s+'.')}
+  if(!main){if(t.status==='pending'){act('Setujui','primary',function(){st('approved')});act('Tolak','danger',function(){st('rejected')})}
+   if(t.status==='approved')act('Nonaktifkan','danger',function(){st('suspended')});
+   if(t.status==='rejected')act('Setujui','primary',function(){st('approved')});
+   if(t.status==='suspended')act('Aktifkan kembali','primary',function(){st('approved')});
+   if(t.status==='approved')act(t.role==='admin'?'Jadikan pembina':'Jadikan admin','',function(){var ro=t.role==='admin'?'guru':'admin';rpc('admin_set_role',{target:t.id,new_role:ro},'Peran '+t.full_name+' diubah menjadi '+ro+'.')});
+   if(!self)act('Hapus','danger',function(b){if(armed!==t.id){armed=t.id;b.textContent='Klik lagi untuk menghapus';setTimeout(function(){if(armed===t.id){armed=null;b.textContent='Hapus'}},4000);return}armed=null;rpc('admin_delete_teacher',{target:t.id},'Akun '+t.full_name+' dihapus.')})}
+  kids.push(h('div',{class:'trow'},[h('div',{class:'top'},[h('h3',{text:nameOf(t)}),h('span',{class:'chip','data-st':t.status,text:t.status+(t.role==='admin'?' \u00b7 admin':'')})]),h('div',{class:'meta',text:t.email+' \u00b7 '+(t.institution||'asal tidak diisi')+' \u00b7 daftar '+fmt(t.created_at)}),main?h('div',{class:'meta',text:'Admin utama. Tidak bisa diubah atau dihapus.'}):acts]))});
+ var pn=lf('Password admin baru (minimal 8 karakter)','password','new-password'),pb=h('button',{type:'submit',class:'btn primary',text:'Simpan password'}),pm=msgEl(),pf=h('form',{class:'authform',novalidate:'',style:'margin-top:8px'},[pn.l,pb,pm]);
+ pf.addEventListener('submit',async function(ev){ev.preventDefault();if(pn.i.value.length<8){pm.set('Password baru minimal 8 karakter.','bad');return}
+  try{var q=await sb.auth.updateUser({password:pn.i.value});if(q.error)pm.set(errText(q.error),'bad');else{pm.set('Password berhasil diganti.','ok');pf.reset()}}catch(e){pm.set(errText(e),'bad')}});
+ kids.push(h('details',{},[h('summary',{text:'Ganti password admin'}),pf]));
+ box.textContent='';box.appendChild(gbox('Ruang Admin',kids))}
+function render(){
+ var ok=isApproved();mainEl.hidden=!ok;
+ if(!sb){gshow('Sistem akun belum terhubung',[h('p',{class:'msg bad',text:'Sistem akun belum dihubungkan. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian atas skrip, atau periksa koneksi internet lalu muat ulang.'})]);return}
+ if(!session||!me){authView();return}
+ if(ok){bar();if(!started){started=true;main()}return}
+ stopSnd();statusView()}
+async function onSession(s){session=s;loadNote=null;
+ if(s){var r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();me=r.error?null:r.data;
+  if(r.error)loadNote='Berhasil masuk, tetapi profil gagal dibaca: '+(r.error.message||r.error.code||'tidak diketahui')+'. Kirim pesan ini ke admin.';
+  else if(!r.data)loadNote='Berhasil masuk, tetapi profil akun belum ada di database. Kirim pesan ini ke admin.'}
+ else{me=null;started=false;mainEl.textContent=''}
+ render()}
+if(/^https:\/\/[^\s]+/.test(SUPABASE_URL)&&SUPABASE_URL.indexOf('GANTI_')<0&&SUPABASE_ANON_KEY.indexOf('GANTI_')<0&&window.supabase&&window.supabase.createClient){
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ sb.auth.onAuthStateChange(function(ev,s){setTimeout(function(){onSession(s)},0)})}
+render();
+})();
+</script>
+</body>
+</html>
